@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# testing tools
+/test-results/
+/playwright-report/
+/.stryker-tmp/
+/reports/
