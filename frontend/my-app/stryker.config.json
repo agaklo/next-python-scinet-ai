@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "command",
+  "coverageAnalysis": "off",
+  "mutate": [
+    "models/articlesApi.ts",
+    "models/articleText.ts",
+    "models/mediaKind.ts"
+  ],
+  "ignorePatterns": [
+    ".next",
+    "e2e",
+    "test-results",
+    "playwright-report"
+  ],
+  "reporters": [
+    "clear-text",
+    "progress"
+  ],
+  "thresholds": {
+    "high": 100,
+    "low": 100,
+    "break": 100
+  }
+}

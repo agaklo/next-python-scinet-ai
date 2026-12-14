@@ -1,0 +1,57 @@
+C:\Users\Aga\Projekty\next-fastapi\backend pracujesz w tym katalogu tylko. To jest katalog z fast api. Ustaw pod path głównym czyli (/) informacje - witaj swiecie - wynik zwracasz tylko w json bez styli i nie wykonujesz nadmiaru- kolejne polecenia bedziesz wykonywal podobnie bez nadgorliwosci i jawnego polecenia
+
+zapoznaj sie ze stroną https://images-api.nasa.gov/search?q=Supernova chodzi o to żebyś wyłuskał przydatne informacje dot. poszczególnych elementów. Wyciągnij z tego api wszystko co się da, łącznie ze zdjęciami obiektów. Uważaj na zagnieżdżenia (mamy ich sporo). 
+Robimy api w fast api (w main). Możesz korzystać z oficjalnej strony fast api: https://fastapi.tiangolo.com/. Mam mieć możliwość wyszukiwania obiektów gdzie question ma być zapisywanie w formie: ?q=Supernova (Supernowa to przykład) tylko w pasku adresu. 
+Chodzi o to żeby zrobić na bazie tego artykułu z Supernowa - co wyżej podałam podstawowy CRUD (na początek bez UD), głównie chodzi o get elementu - żeby dostać adres i na nim szczegóły dotyczące jakiegoś obiektu z Supernowej wraz ze zdjęciem tego obiektu. 
+Mają być dodane komentarze, bo pojawią się nowe funkcje. Nad każdym dekoratorem, nad każdą definicją metody w każdej linijce kodu nad tą linijką dodaj szczegółowy komentarz po polsku co się dzieje w każdej linijce kodu. czyli jeśli jest parametr opisujesz go, łącznie z tym jakiego parametru nie mogę przyjąć z wyjaśnieniem dlaczego.
+
+chodzi o to że masz odczytać kilka elementów z nasa i przygotować crud na localhost - jak da się to ze zdjęciem elementu np. dla get
+chodzi o to że na głównej stronie chcę mieć listę np. 15 elementów a jak pytam o konkretny index to dostaję szczegółowe informacje o tym elemencie z jego zdjęciem;
+zrób też put i delete; 
+
+C:\Users\Aga\Projekty\next-fastapi\frontend\my-app przy użyciu mojego backendu zbuduj front do czytania artykułów z nasa oraz oglądania zdjęć w modalu. Zachowaj jeden rodzaj szablonu oraz stosuj się do polimorfizmu. Na samym końcu uruchomo front.
+
+
+mam błąd: 
+## Error Type
+Blocking Route
+
+## Error Message
+Route "/articles/[id]": Next.js encountered URL data `usePathname()` in a Client Component outside of `<Suspense>`.
+
+This blocks prerendering because the value is only available at runtime.
+
+Ways to fix this:
+  - [stream] Wrap the component in `<Suspense fallback={...}>` so the hook value streams in after prerendering
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-client-hook
+    at Navbar (components\Navbar.tsx:8:31)
+    at RootLayout (app\layout.tsx:31:9)
+
+## Code Frame
+   6 |
+   7 | export default function Navbar() {
+>  8 |   const pathname = usePathname();
+     |                               ^
+   9 |
+  10 |   return (
+  11 |     <header className="w-full border-b border-black/[.08] bg-white dark:border-white/[.145] dark:bg-black">
+
+Next.js version: 16.4.6 (Turbopack)
+
+
+Zadanie domowe:
+Stworzenie portalu typu ScienceNet
+Narzędzia użytkowe
+Draw.io, Asana, Jira, GIT, Bizagi Modeler, Miro
+VSCODE, 
+ 
+System w pierwszej kolejności ma odpytywać darmowe API NASA
+Po pierwszym odpytaniu kolejne wyszukiwanie ma się zaczynać od bazy danych i jeżeli nie ma to dopiero po API NASA
+ 
+Ma być zrobiony pełny CRUD
+Zdjęcia mają się ładować strumieniowo, pojedynczo, asynchronicznie?
+Ma być użyty lazy loading oraz zastosowana technologia SPA.
+ 
+Backend robiony w FastAPI, frontend robiony w Next.
